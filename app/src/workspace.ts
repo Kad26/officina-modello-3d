@@ -75,12 +75,13 @@ export const TOOL_INFO: Record<Exclude<Tool, "place" | "plugin">, { name: string
 const NAV: Tool[] = ["orbit", "pan", "zoom", "zoomwindow", "section"];
 const CAMERA: Tool[] = ["orbit", "pan", "zoom", "zoomwindow", "position", "lookaround", "walk"];
 const VERTICAL_MODEL_TOOLS: Tool[][] = [
-  ["select", "lasso", "erase", "paint"],
+  ["select", "lasso", "paint", "erase"],
   ["line", "freehand", "rect", "rrect", "circle", "polygon"],
   ["arc", "arccenter", "arc3", "pie"],
-  ["move", "rotate", "scale", "push", "followme", "offset"],
-  ["tape", "protractor", "dimension", "text", "axes", "section"],
+  ["move", "push", "rotate", "followme", "scale", "offset", "axes", "section"],
+  ["tape", "dimension", "protractor", "text"],
   ["orbit", "pan", "zoom", "zoomwindow"],
+  ["position", "walk", "lookaround"],
 ];
 
 export const WORKSPACES: Workspace[] = [

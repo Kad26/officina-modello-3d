@@ -190,11 +190,33 @@ const glyphs: Record<ToolId, ReactNode> = {
   flipedge: <path d="M4 4h16v16H4zm0 0 16 16m0-16-6 6M4 20l6-6" fill="currentColor" fillOpacity=".13" />,
 };
 
+const blue = "#124c73";
+const cyan = "#00a5dc";
+const red = "#ed2435";
+const point = (x: number, y: number, color = red) => <circle cx={x} cy={y} r="1.7" fill={color} stroke="white" strokeWidth=".7" />;
+
+// Shared by the horizontal and vertical desktop toolbars.
+const desktopGlyphs: Partial<Record<ToolId, ReactNode>> = {
+  select: <path d="M5 2.8 19 12l-6.2.5 2.8 6.4-2.5 1.1-2.8-6.3L5 18z" fill={blue} stroke="white" strokeWidth=".8" />,
+  line: <><path d="m4 20 3-7L17 3l4 4-10 10z" fill="#fff" stroke={red} /><path d="m4 20 3-7 4 4z" fill={blue} stroke={blue}/><path d="m15 5 4 4" stroke={red}/></>,
+  rect: <><path d="M4 4h16v16H4z" fill="#d8f2ff" stroke={cyan}/><path d="M4 20 20 4" stroke={blue}/>{point(4,20,blue)}{point(20,4)}</>,
+  circle: <><circle cx="12" cy="12" r="8.5" stroke={cyan}/><path d="m12 12 6-6" stroke={blue} strokeDasharray="2 2"/>{point(12,12,blue)}{point(18,6)}</>,
+  polygon: <><path d="m8 3 9 1 5 8-5 8H7l-5-8z" fill="#e0f4ff" stroke={cyan}/>{point(12,12,blue)}{point(17,4)}</>,
+  freehand: <><path d="M3 19c6-1 1-7 6-7s8 8 10 3-14-6-13-10 7-2 13 0" stroke={cyan}/>{point(3,19,blue)}{point(19,5)}</>,
+  arc: <><path d="M4 19Q5 5 20 4" stroke={cyan}/><path d="M4 19V4h16" stroke={blue} strokeDasharray="2 2"/>{point(4,19,blue)}{point(20,4)}</>,
+  arccenter: <><path d="M4 19V4h16" stroke={blue}/><path d="M4 19A15 15 0 0 0 20 4" stroke={cyan}/>{point(4,19,blue)}{point(20,4)}</>,
+  arc3: <><path d="M3 17Q12-4 21 17" stroke={cyan}/><path d="m3 17 9-12 9 12" stroke={blue} strokeDasharray="2 2"/>{point(3,17,blue)}{point(12,5)}{point(21,17,blue)}</>,
+  rotate: <><path d="M5 8a8 8 0 0 1 14-2M19 16A8 8 0 0 1 5 18" stroke={red}/><path d="m15 6 5 1-1-5M9 18l-5-1 1 5" fill={red} stroke={red}/></>,
+  push: <><path d="m3 16 9-4 9 4-9 5z" fill="#d7f1fc" stroke={cyan}/><path d="M10 15V7H7l5-5 5 5h-3v8" fill={red} stroke="white" strokeWidth=".7"/></>,
+  scale: <><path d="M3 7h14v14H3z" fill="#d7f1fc" stroke={cyan}/><path d="M10 14 21 3m-7 0h7v7" stroke={red} strokeWidth="2.6"/></>,
+  erase: <><path d="m3 14 10-11 8 7-10 11H9z" fill="#9ed8f1" stroke={blue}/><path d="m7 10 9 7M4 22h18" stroke={cyan}/></>,
+};
+
 export function verticalToolIcon(id: string) {
   if (!Object.hasOwn(glyphs, id)) return undefined;
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {glyphs[id as ToolId]}
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={blue} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <g color={id === "move" ? red : blue}>{desktopGlyphs[id as ToolId] ?? glyphs[id as ToolId]}</g>
     </svg>
   );
 }
