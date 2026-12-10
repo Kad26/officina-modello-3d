@@ -1870,14 +1870,16 @@ export default function Viewport(props: Props) {
       L.onToast(`${k} sides`);
       return;
     }
-    // "x5" / "5x" / "/5" right after a copy: an array
-    const mult = /^(?:x\s*(\d+)|(\d+)\s*x|\/\s*(\d+))$/i.exec(s);
+    // The operator may precede or follow the number of copies.
+    const mult = /^(?:[x/]\s*(\d+)|(\d+)\s*[x/])$/i.exec(s);
     const last = st.current.last;
     if (mult && last?.t === "move" && last.copy) {
-      const n = Number(mult[1] ?? mult[2] ?? mult[3]);
-      const by = mult[3] ? last.by.clone().divideScalar(n) : last.by.clone();
+      const n = Number(mult[1] ?? mult[2]);
+      if (!Number.isSafeInteger(n) || n < 1) return;
+      const span = arr(last.by);
+      const by = s.includes("/") ? span.map(distance => distance / n) : span;
       await L.run({ cmd: "undo" });
-      await run({ cmd: "array", ids: last.ids, by: arr(by), count: n });
+      await run({ cmd: "array", ids: last.ids, by, count: n });
       return;
     }
     // camera tools: eye height (Position, Walk, Look Around), field of view (Zoom)
